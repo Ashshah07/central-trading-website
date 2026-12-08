@@ -506,6 +506,8 @@ footer .about-f{margin-top:16px;font-size:.92rem}
 .page-hero h1 span{color:var(--yellow)}
 .page-hero p{color:#b8c6dc;max-width:680px;margin-top:14px;font-size:1.05rem}
 .page-body > section:first-child{padding-top:72px}
+.svc.hl{box-shadow:0 0 0 3px var(--yellow),var(--shadow-lg)}
+.auto-item.hl{box-shadow:0 0 0 2px var(--yellow)}
 .explore{background:var(--off)}
 .explore-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .ex-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px 28px;display:flex;flex-direction:column;gap:10px;overflow:hidden;transition:transform .3s, box-shadow .3s, border-color .3s}
@@ -526,7 +528,8 @@ footer .about-f{margin-top:16px;font-size:.92rem}
 @media (max-width:640px){.explore-grid{grid-template-columns:1fr}.page-hero{padding:46px 0 40px}}
 
 /* ---- home previews ---- */
-.pv{padding:76px 0}
+.pv{padding:76px 0;position:relative}
+.pv>.container{position:relative;z-index:1}
 .pv.alt{background:var(--off)}
 .pv-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
 .pv .eyebrow{margin-bottom:10px}
@@ -536,7 +539,9 @@ footer .about-f{margin-top:16px;font-size:.92rem}
 .pv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:30px}
 .pv-head p{margin-bottom:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{background:var(--off);border:1px solid var(--line);padding:8px 14px;border-radius:30px;font-weight:600;font-size:.88rem;color:var(--navy)}
+.chips a{transition:background .25s,border-color .25s}
+.chips a:hover{background:var(--yellow);border-color:var(--yellow)}
+.chips a{background:var(--off);border:1px solid var(--line);padding:8px 14px;border-radius:30px;font-weight:600;font-size:.88rem;color:var(--navy)}
 .serve{background:linear-gradient(150deg,var(--navy),var(--navy-3));border-radius:18px;padding:28px;color:#fff}
 .serve h4{font-size:1.3rem;text-transform:uppercase;letter-spacing:1px;color:var(--yellow);margin-bottom:16px}
 .serve-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -561,13 +566,19 @@ footer .about-f{margin-top:16px;font-size:.92rem}
 .svchips{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .svchip{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;font-weight:700;color:var(--navy)}
 .svchip span{width:42px;height:42px;border-radius:10px;background:rgba(255,194,14,.18);display:grid;place-items:center;flex-shrink:0}
+.svchip{transition:border-color .25s,transform .25s,box-shadow .25s}
+.svchip:hover{border-color:var(--yellow);transform:translateY(-3px);box-shadow:var(--shadow)}
+.svchip::after{content:'→';margin-left:auto;color:var(--muted)}
 .svchip svg{width:22px;height:22px;color:var(--navy)}
 .svchip:last-child{grid-column:1/-1}
 .dark-pv{background:linear-gradient(170deg,#08172d,var(--navy) 60%,#10294d);color:#fff}
 .dark-pv h2{color:#fff}.dark-pv h2 span{background:none;color:var(--yellow)}
 .dark-pv p{color:#b9c6da}.dark-pv .eyebrow{color:var(--yellow)}
 .autochips{display:flex;flex-wrap:wrap;gap:12px}
-.autochips span{border:1px solid rgba(255,194,14,.5);background:rgba(255,194,14,.08);color:#fff;padding:14px 20px;border-radius:12px;font-weight:700}
+.autochips a{transition:background .25s,color .25s,transform .25s}
+.autochips a:hover{background:var(--yellow);color:var(--navy);transform:translateY(-3px)}
+.autochips a::after{content:' →';opacity:.6}
+.autochips a{border:1px solid rgba(255,194,14,.5);background:rgba(255,194,14,.08);color:#fff;padding:14px 20px;border-radius:12px;font-weight:700}
 .pthumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .pthumb{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;box-shadow:var(--shadow)}
 .pthumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
@@ -638,11 +649,11 @@ footer .about-f{margin-top:16px;font-size:.92rem}
       <p>From foundation to final stamping — and every year after — one team takes care of your weighbridge and weighing scales.</p>
     </div>
     <div class="svc-grid">
-      <div class="svc reveal"><span class="no">01</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20M5 20V8l7-5 7 5v12"/><path d="M9 20v-6h6v6"/></svg></div><h3>Installation &amp; Commissioning</h3><p>Site survey, foundation guidance, platform erection, load cell fitting, calibration and handover — done right the first time.</p></div>
-      <div class="svc reveal d1"><span class="no">02</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><circle cx="12" cy="15" r="3"/></svg></div><h3>Government Stamping Assistance</h3><p>Help with Legal Metrology verification and stamping documentation so your weighbridge or weighing scale is legal for trade.</p></div>
-      <div class="svc reveal d2"><span class="no">03</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><h3>AMC &amp; Repair</h3><p>Annual maintenance contracts and breakdown repair for weighbridges and weighing scales of all makes — load cells, calibration and indicator repair.</p></div>
-      <div class="svc reveal d1"><span class="no">04</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h4l3-8 4 16 3-8h2"/></svg></div><h3>Analog to Digital Conversion</h3><p>Upgrade old analog weighbridges with digital load cells and indicators for better accuracy and fewer breakdowns.</p></div>
-      <div class="svc reveal d2"><span class="no">05</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div><h3>Weighbridge Automation</h3><p>Unmanned weighing with RFID, ANPR cameras, CCTV, boom barriers and software integration to stop manipulation.</p></div>
+      <div id="install" class="svc reveal"><span class="no">01</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20M5 20V8l7-5 7 5v12"/><path d="M9 20v-6h6v6"/></svg></div><h3>Installation &amp; Commissioning</h3><p>Site survey, foundation guidance, platform erection, load cell fitting, calibration and handover — done right the first time.</p></div>
+      <div id="stamping" class="svc reveal d1"><span class="no">02</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><circle cx="12" cy="15" r="3"/></svg></div><h3>Government Stamping Assistance</h3><p>Help with Legal Metrology verification and stamping documentation so your weighbridge or weighing scale is legal for trade.</p></div>
+      <div id="amc" class="svc reveal d2"><span class="no">03</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><h3>AMC &amp; Repair</h3><p>Annual maintenance contracts and breakdown repair for weighbridges and weighing scales of all makes — load cells, calibration and indicator repair.</p></div>
+      <div id="convert" class="svc reveal d1"><span class="no">04</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h4l3-8 4 16 3-8h2"/></svg></div><h3>Analog to Digital Conversion</h3><p>Upgrade old analog weighbridges with digital load cells and indicators for better accuracy and fewer breakdowns.</p></div>
+      <div id="automate" class="svc reveal d2"><span class="no">05</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div><h3>Weighbridge Automation</h3><p>Unmanned weighing with RFID, ANPR cameras, CCTV, boom barriers and software integration to stop manipulation.</p></div>
     </div>
   </div>
 </section>
@@ -726,6 +737,10 @@ document.querySelectorAll('.auto-item').forEach(it=>{const n=it.dataset.node;
 const q=r=>'contact.html?req='+encodeURIComponent(r)+'#enquiryForm';
 document.querySelectorAll('.cap').forEach(c=>{c.addEventListener('click',()=>location.href=q(c.dataset.cap+' MT Weighbridge'))});
 document.querySelectorAll('[data-enquire]').forEach(a=>a.setAttribute('href',q(a.dataset.enquire)));
+const tgt=location.hash&&document.getElementById(location.hash.slice(1));
+if(tgt&&(tgt.classList.contains('auto-item')||tgt.classList.contains('svc'))){tgt.classList.add('in','active','hl');
+ if(tgt.dataset.node)document.querySelectorAll('.flow .node').forEach(g=>g.style.opacity=g.dataset.node===tgt.dataset.node?1:.3);
+ setTimeout(()=>tgt.scrollIntoView({behavior:'smooth',block:'center'}),300);}
 document.getElementById('yr').textContent=new Date().getFullYear();
 })();
 </script>
